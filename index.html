@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You, Paridhi 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Playfair Display', serif;
+  background:linear-gradient(135deg,#ff5f9e,#ff9aa2);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+.page{
+  display:none;
+  height:100vh;
+  padding:40px;
+}
+.show{display:block;}
+
+button{
+  padding:14px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:10px;
+}
+#yes{background:#00e676;}
+#no{
+  background:#ff1744;
+  position:absolute;
+}
+
+.next{
+  background:white;
+  color:#ff4d6d;
+  font-weight:bold;
+  margin-top:30px;
+}
+
+.rose{
+  position:fixed;
+  top:-40px;
+  font-size:24px;
+  animation:fall 4s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+.from{
+  margin-top:25px;
+  font-size:14px;
+  opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+<div id="p0" class="page show">
+  <h1>🌹 Paridhi, do you accept this rose?</h1>
+  <button id="yes" onclick="openPages()">YES</button>
+  <button id="no" onmouseover="runAway()">NO</button>
+</div>
+
+<div id="p1" class="page">
+  <h2>For you, Paridhi 🌹</h2>
+  <p>
+You entered my thoughts softly.<br>
+Your presence feels calm and real.<br>
+Some connections feel effortless.<br>
+You are one of those feelings.<br>
+This rose is meant for you.
+  </p>
+  <button class="next" onclick="next(1)">Next ➜</button>
+</div>
+
+<div id="p2" class="page">
+  <h2>For you, Paridhi 🌹</h2>
+  <p>
+You bring peace without trying.<br>
+Your smile feels genuine.<br>
+Your thoughts feel mature.<br>
+You make moments softer.<br>
+I admire that about you.
+  </p>
+  <button class="next" onclick="next(2)">Next ➜</button>
+</div>
+
+<div id="p3" class="page">
+  <h2>For you, Paridhi 🌹</h2>
+  <p>
+Some people feel easy to trust.<br>
+You feel like that.<br>
+Your calm speaks louder.<br>
+Your presence feels warm.<br>
+It feels good thinking of you.
+  </p>
+  <button class="next" onclick="next(3)">Next ➜</button>
+</div>
+
+<div id="p4" class="page">
+  <h2>For you, Paridhi 🌹</h2>
+  <p>
+There is honesty in you.<br>
+There is balance in you.<br>
+You feel sincere and rare.<br>
+You make feelings steady.<br>
+This page is yours.
+  </p>
+  <button class="next" onclick="next(4)">Next ➜</button>
+</div>
+
+<!-- LAST PAGE -->
+<div id="p5" class="page">
+  <h2>🌹</h2>
+  <p>
+You don’t need to be perfect.<br>
+You just need to be you.<br>
+That already feels enough.<br>
+This rose carries respect.<br>
+And quiet affection.
+  </p>
+  <div class="from">— From Ishwar</div>
+</div>
+
+<script>
+function runAway(){
+  const no=document.getElementById("no");
+  no.style.left=Math.random()*80+"vw";
+  no.style.top=Math.random()*70+"vh";
+}
+
+function openPages(){
+  p0.classList.remove("show");
+  p1.classList.add("show");
+  roseRain();
+}
+
+function next(i){
+  document.getElementById("p"+i).classList.remove("show");
+  document.getElementById("p"+(i+1)).classList.add("show");
+}
+
+function roseRain(){
+  setInterval(()=>{
+    let r=document.createElement("div");
+    r.className="rose";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(),6000);
+  },350);
+}
+</script>
+
+</body>
+</html>
